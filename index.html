@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsightLens — Influencer Analytics Dashboard</title>
+  <meta name="description" content="InsightLens — analyze any creator's audience quality, engagement and growth." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand__mark">IL</div>
+        <span class="brand__name">InsightLens</span>
+      </div>
+
+      <nav class="nav">
+        <a class="nav__item is-active" href="#overview" data-section="overview">
+          <span class="nav__icon">▦</span><span>Overview</span>
+        </a>
+        <a class="nav__item" href="#audience" data-section="audience">
+          <span class="nav__icon">◍</span><span>Audience</span>
+        </a>
+        <a class="nav__item" href="#growth" data-section="growth">
+          <span class="nav__icon">📈</span><span>Growth</span>
+        </a>
+        <a class="nav__item" href="#content" data-section="content">
+          <span class="nav__icon">▤</span><span>Content</span>
+        </a>
+        <a class="nav__item" href="#compare" data-section="compare">
+          <span class="nav__icon">⇄</span><span>Compare</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__cta">
+        <p class="sidebar__cta-title">You're on the Free plan</p>
+        <p class="sidebar__cta-sub">5 / 5 reports left today</p>
+        <button class="btn btn--light btn--block">Upgrade</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="topbar__menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+
+        <form class="search" id="searchForm" autocomplete="off">
+          <div class="search__platform">
+            <button type="button" class="pill is-active" data-platform="instagram">Instagram</button>
+            <button type="button" class="pill" data-platform="youtube">YouTube</button>
+            <button type="button" class="pill" data-platform="tiktok">TikTok</button>
+          </div>
+          <div class="search__field">
+            <span class="search__at">@</span>
+            <input id="searchInput" type="text" placeholder="Enter a username to analyze…" />
+            <button class="btn btn--primary" type="submit">Analyze</button>
+          </div>
+          <p class="search__hint">Try: <button type="button" class="chip" data-demo="emma.rivera">emma.rivera</button>
+            <button type="button" class="chip" data-demo="techwithkai">techwithkai</button>
+            <button type="button" class="chip" data-demo="foodie.nora">foodie.nora</button></p>
+        </form>
+
+        <div class="topbar__user">
+          <div class="avatar avatar--sm">AD</div>
+        </div>
+      </header>
+
+      <!-- Loader -->
+      <div class="loader" id="loader" hidden>
+        <div class="loader__spinner"></div>
+        <p>Crunching the numbers…</p>
+      </div>
+
+      <!-- Report -->
+      <div class="report" id="report">
+        <!-- Profile header -->
+        <section class="profile" id="overview">
+          <img class="profile__avatar" id="pAvatar" alt="avatar" />
+          <div class="profile__main">
+            <div class="profile__title">
+              <h1 id="pName">—</h1>
+              <span class="badge badge--verified" id="pVerified" hidden>✔ Verified</span>
+            </div>
+            <p class="profile__handle"><span id="pPlatform">Instagram</span> · <span id="pHandle">@—</span></p>
+            <p class="profile__bio" id="pBio">—</p>
+            <div class="profile__tags" id="pTags"></div>
+          </div>
+          <div class="profile__quick">
+            <div class="quick"><span class="quick__num" id="pFollowers">—</span><span class="quick__label">Followers</span></div>
+            <div class="quick"><span class="quick__num" id="pFollowing">—</span><span class="quick__label">Following</span></div>
+            <div class="quick"><span class="quick__num" id="pPosts">—</span><span class="quick__label">Posts</span></div>
+          </div>
+        </section>
+
+        <!-- Score + KPIs -->
+        <section class="grid grid--score">
+          <div class="card card--score">
+            <h3 class="card__title">Audience Quality Score</h3>
+            <div class="gauge" id="gauge">
+              <svg viewBox="0 0 120 120" class="gauge__svg">
+                <circle class="gauge__track" cx="60" cy="60" r="52" />
+                <circle class="gauge__fill" id="gaugeFill" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="gauge__center">
+                <span class="gauge__value" id="aqsValue">—</span>
+                <span class="gauge__max">/100</span>
+              </div>
+            </div>
+            <p class="card__caption" id="aqsVerdict">—</p>
+          </div>
+
+          <div class="kpis">
+            <div class="card kpi">
+              <span class="kpi__label">Engagement rate</span>
+              <span class="kpi__value" id="kEngagement">—</span>
+              <span class="kpi__delta" id="kEngagementBench">—</span>
+            </div>
+            <div class="card kpi">
+              <span class="kpi__label">Avg. likes</span>
+              <span class="kpi__value" id="kLikes">—</span>
+              <span class="kpi__delta kpi__delta--muted">per post</span>
+            </div>
+            <div class="card kpi">
+              <span class="kpi__label">Avg. comments</span>
+              <span class="kpi__value" id="kComments">—</span>
+              <span class="kpi__delta kpi__delta--muted">per post</span>
+            </div>
+            <div class="card kpi">
+              <span class="kpi__label">Est. reach</span>
+              <span class="kpi__value" id="kReach">—</span>
+              <span class="kpi__delta kpi__delta--muted">per post</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Authenticity -->
+        <section class="card" id="audience">
+          <div class="card__head">
+            <h3 class="card__title">Audience Authenticity</h3>
+            <span class="card__sub">How real this following is</span>
+          </div>
+          <div class="authenticity">
+            <div class="authbar" id="authBar"></div>
+            <div class="auth-legend" id="authLegend"></div>
+          </div>
+        </section>
+
+        <!-- Demographics -->
+        <section class="grid grid--2">
+          <div class="card">
+            <div class="card__head"><h3 class="card__title">Gender split</h3></div>
+            <div class="chart-wrap"><canvas id="genderChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card__head"><h3 class="card__title">Age distribution</h3></div>
+            <div class="chart-wrap"><canvas id="ageChart"></canvas></div>
+          </div>
+        </section>
+
+        <!-- Geography -->
+        <section class="grid grid--2">
+          <div class="card">
+            <div class="card__head"><h3 class="card__title">Top countries</h3></div>
+            <div class="barlist" id="countryList"></div>
+          </div>
+          <div class="card">
+            <div class="card__head"><h3 class="card__title">Top cities</h3></div>
+            <div class="barlist" id="cityList"></div>
+          </div>
+        </section>
+
+        <!-- Growth -->
+        <section class="card" id="growth">
+          <div class="card__head">
+            <h3 class="card__title">Follower growth</h3>
+            <span class="card__sub">Last 12 months</span>
+          </div>
+          <div class="chart-wrap chart-wrap--tall"><canvas id="growthChart"></canvas></div>
+        </section>
+
+        <!-- Content -->
+        <section id="content">
+          <div class="section-head"><h2>Recent content</h2></div>
+          <div class="posts" id="posts"></div>
+        </section>
+
+        <!-- Compare -->
+        <section class="card" id="compare">
+          <div class="card__head">
+            <h3 class="card__title">Benchmark vs. niche average</h3>
+            <span class="card__sub">How this creator stacks up</span>
+          </div>
+          <div class="chart-wrap chart-wrap--tall"><canvas id="radarChart"></canvas></div>
+        </section>
+
+        <footer class="report__footer">
+          <p>Demo data generated for illustration. InsightLens is an independent UI concept — not affiliated with any analytics provider.</p>
+        </footer>
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty" id="empty">
+        <div class="empty__art">🔍</div>
+        <h2>Analyze any creator in seconds</h2>
+        <p>Enter an Instagram, YouTube or TikTok username above to see audience quality, engagement, demographics and growth.</p>
+        <button class="btn btn--primary" id="emptyDemo">Try a sample report</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/vendor/chart.umd.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
